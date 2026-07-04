@@ -1,0 +1,16 @@
+{
+    "name": "gtkx-test-2",
+    "version": "0.0.1",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "gtkx dev src/dev.tsx",
+        "build": "gtkx build",
+        "typecheck": "tsc --noEmit",
+        "start": "node dist/bundle.js",
+        "test": "vitest"
+    },
+    "gtkx": {
+        "appId": "com.gtkxtest2.app"
+    }
+}
