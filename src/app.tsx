@@ -1,32 +1,22 @@
+import MainApp from "./main-app.js";
 import * as Gtk from "@gtkx/ffi/gtk";
-import { GtkApplicationWindow, GtkBox, GtkButton, GtkLabel, quit } from "@gtkx/react";
-import { useState } from "react";
+import * as G from "@gtkx/react";
+import * as Adw from "@gtkx/ffi/adw";
+import { hubAddress, token } from "./request.js";
+import LoginPage from "./login.js";
+export {G, Gtk, Adw};
 
-export const App = () => {
-    const [count, setCount] = useState(0);
-
+export default function App() {
+    const [tk] = token.use()
     return (
-        <GtkApplicationWindow title="Gtkx Test 2" defaultWidth={400} defaultHeight={300} onClose={quit}>
-            <GtkBox
-                orientation={Gtk.Orientation.VERTICAL}
-                spacing={20}
-                marginTop={40}
-                marginBottom={40}
-                marginStart={40}
-                marginEnd={40}
-                valign={Gtk.Align.CENTER}
-                halign={Gtk.Align.CENTER}
-            >
-                <GtkLabel label="Welcome to GTKX!" cssClasses={["title-1"]} />
-                <GtkLabel label={`Count: ${count}`} cssClasses={["title-2"]} />
-                <GtkButton
-                    label="Increment"
-                    onClicked={() => setCount((c) => c + 1)}
-                    cssClasses={["suggested-action", "pill"]}
-                />
-            </GtkBox>
-        </GtkApplicationWindow>
-    );
-};
+        <G.AdwApplicationWindow title="Home_modules" defaultWidth={900} defaultHeight={500} onClose={G.quit}>
+            {tk ? <MainApp /> : <LoginPage />}
+        </G.AdwApplicationWindow>
+    )
+}
 
-export default App;
+export async function openUrl(path: string) {
+    const url = `http://${hubAddress}:7030/webapp/#${path}`
+    console.log(url);
+    await Bun.$`xdg-open ${url}`;
+}

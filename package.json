@@ -11,12 +11,13 @@
         "test": "vitest"
     },
     "gtkx": {
-        "appId": "com.gtkxtest2.app"
+        "appId": "com.mammad900.homemodules"
     },
     "dependencies": {
         "@gtkx/css": "^0.21.0",
         "@gtkx/ffi": "^0.21.0",
         "@gtkx/react": "^0.21.0",
+        "@types/bun": "^1.3.14",
         "react": "^19.2.7"
     },
     "devDependencies": {
