@@ -21,15 +21,23 @@ function Devices({ roomId, state }: { roomId: string, state: HMApi.T.RoomState }
 
     const [refresh, setRefresh] = useState({}); // Used to trigger useRequest's effect
     const devices = useRequest<
-        HMApi.T.DeviceState[], 
+        HMApi.T.DeviceState[]|undefined, 
         HMApi.Request.Devices.GetDeviceStates|HMApi.Request.Devices.GetFavoriteDeviceStates
     >(
-        [],
+        undefined,
         !isFavorites ? { type: "devices.getDeviceStates", roomId } : { type: "devices.getFavoriteDeviceStates" },
         res => Object.values(res.data.states),
         "room-" + roomId,
         [roomId, refresh]
     );
+
+    if(devices == undefined) {
+        return (
+            <G.GtkBox halign={Gtk.Align.CENTER} valign={Gtk.Align.CENTER}>
+                <G.AdwSpinner widthRequest={64} heightRequest={64} />
+            </G.GtkBox>
+        )
+    }
 
     if(state?.disabled) {
         return (
