@@ -14,6 +14,7 @@ export default function LoginPage() {
 
     useEffect(()=> {
         addressRef.current?.setText(hubAddress);
+        usernameRef.current?.grabFocus();
     }, [])
 
     async function onClick() {
