@@ -133,7 +133,7 @@ function Interaction({device, onRefresh, id}: InteractionProps) {
                     valign={Gtk.Align.CENTER}
                     onNotifyActive={i=> {
                         console.log(i)
-                        if(i && i in allowed) 
+                        if(i != Gtk.INVALID_LIST_POSITION && i in allowed) 
                             sendAction({
                                 type: "setUIColorInputValue",
                                 color: allowed[i]
