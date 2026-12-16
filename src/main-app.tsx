@@ -1,27 +1,21 @@
 import { useState } from "react";
 import useRequest from "./mini-react-query.js";
 import { HMApi } from "./api.js";
-import { css } from "@gtkx/css";
 import { GMenu } from "@gtkx/jsx/gio";
 import Devices from "./devices.js";
-import { Adw, G, A, Gtk } from "./app.js";
-import { sendRequest, token } from "./request.js";
-import { createPortal, useApplication, useProperty } from "@gtkx/react";
+import { G, A, Gtk } from "./app.js";
+import { sendRequest } from "./request.js";
+import { usePending } from "./use-pending.js";
 
 import faCouch from "../data/couch.svg?icon=fa-couch-symbolic"
 import faUtensils from "../data/utensils.svg?icon=fa-utensils-symbolic"
 import faBed from "../data/bed.svg?icon=fa-bed-symbolic"
 import faBath from "../data/bath.svg?icon=fa-bath-symbolic"
 import faDoorClosed from "../data/door-closed.svg?icon=fa-door-closed-symbolic"
-import { usePending } from "./use-pending.js";
-
-const bold = css`
-    font-weight: bold;
-`
 
 type ManualRoutineT = {id: number, label: string};
 
-export default function MainApp({collapsed}: {collapsed: true}) {
+export default function MainApp({collapsed}: {collapsed: boolean}) {
     const rooms = useRequest<
         Record<string, HMApi.T.RoomState>,
         HMApi.Request.Rooms.GetRoomStates

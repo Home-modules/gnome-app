@@ -1,4 +1,4 @@
-import { useDebugValue, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function createGlobalState<T>(initial: T) {
     let value: T = initial; 
@@ -16,7 +16,6 @@ export default function createGlobalState<T>(initial: T) {
     }
 
     function use(): [T, typeof set] {
-        // useDebugValue(value);
         const [state, setState] = useState(value);   // initial value
 
         useEffect(() => {

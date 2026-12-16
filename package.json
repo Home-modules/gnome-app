@@ -1,6 +1,6 @@
 {
     "name": "Home_modules",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "private": true,
     "description": "A GTK4 application built with GTKX",
     "license": "MIT",

@@ -151,18 +151,14 @@ export function DeviceButton({device, onRefresh}: DeviceProps) {
         <G.GtkButton 
             canTarget={device.clickable} 
             hexpand
-            style={{
-                padding: "12px"
-            }}
+            style={{ padding: "12px" }}
             cssClasses={className(['suggested-action', device.mainToggleState], ['destructive-action', device.disabled])} 
             onClicked={toggle}
         >
             <G.GtkBox orientation={Gtk.Orientation.VERTICAL} spacing={10} marginBottom={5} marginTop={5}>
                 <G.GtkLabel 
                     cssClasses={[cIcon]} 
-                    style={{
-                        fontFamily: '"'+fontAwesome+'"'
-                    }}
+                    style={{ fontFamily: '"'+fontAwesome+'"' }}
                     label={iconNameToUnicode(icon)} 
                 />
                 <G.GtkLabel cssClasses={[cName]} label={device.name} />

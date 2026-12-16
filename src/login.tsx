@@ -1,10 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Adw, G, A, Gtk } from "./app.js"
-import { hubAddress, schema, sendRequest, setHubAddress, token } from "./request.js";
+import { hubAddress, sendRequest, setHubAddress, token } from "./request.js";
 import { getDeviceInfo } from "./system-info.js";
-import { HMApi } from "./api.js";
 import { usePending } from "./use-pending.js";
-import { useSetting } from "@gtkx/react";
 
 export default function LoginPage() {
     const addressRef = useRef<Adw.EntryRow>(null);

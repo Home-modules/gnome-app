@@ -139,13 +139,11 @@ function Interaction({device, onRefresh, id}: InteractionProps) {
                                 color: allowed[i]
                             })
                     }}
-                    // onActiveChanged={(i, id)=> {if(id && allowed[i] == id) sendAction({type: "setUIColorInputValue", color: id as HMApi.T.UIColorWithWhite})}}
                 >
                     {allowed.map(e=> <A.AdwToggle label={colors[e]} />)} 
                 </A.AdwToggleGroup>
             } />
         )
-        //({id: e, label: colors[e]}))} }
     }
     return <A.AdwActionRow />
 }

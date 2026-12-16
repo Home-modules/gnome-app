@@ -3,7 +3,6 @@ import { Adw, toastRef, Gio } from "./app.js";
 import createGlobalState from "./mini-redux.js";
 import * as Secret from "@gtkx/gi/secret";
 import schema from "../data/org.homemodules.app.gschema.xml";
-import { useSetting } from "@gtkx/react";
 
 export {schema}
 
@@ -28,29 +27,21 @@ export async function setHubAddress(address: string) {
     token.set(await secretLookup(hubAddress));
 }
 
-function log<T>(a: T): T {
-    console.log(a);
-    return a;
-}
-
 async function secretLookup(host: string): Promise<string | null> {
-    console.log("lookup", host)
-    return log( await Secret.passwordLookup(
+    return await Secret.passwordLookup(
         SECRET_SCHEMA,
         new Map([["host", host]]),
-    ));
+    );
 }
 
 async function secretStore(host: string, value: string): Promise<void> {
-        console.log("store", host)
-
-    log(await Secret.passwordStore(
+    await Secret.passwordStore(
         SECRET_SCHEMA,
         new Map([["host", host]]),
         Secret.COLLECTION_DEFAULT,
         `Home_modules token (${host})`,
         value,
-    ));
+    );
 }
 
 async function secretClear(host: string): Promise<void> {
