@@ -18,6 +18,7 @@ export function App() {
     const [tk] = token.use()
 
     const [logout, setLogout] = useState(false);
+    const [collapsed, setCollapsed] = useState(false);
 
     return (
         <A.AdwApplicationWindow 
@@ -29,9 +30,16 @@ export function App() {
                     onActivate={() => setLogout(true)}
                 />
             }
+            breakpoints={
+                <A.AdwBreakpoint
+                    condition={Adw.BreakpointCondition.parse("max-width: 500sp")}
+                    onApply={() => setCollapsed(true)}
+                    onUnapply={() => setCollapsed(false)}
+                />
+            }
         >
             <A.AdwToastOverlay ref={toastRef}>
-                {tk ? <MainApp /> : <LoginPage />}
+                {tk ? <MainApp collapsed={collapsed} /> : <LoginPage />}
                 {logout && <LogoutConfirmation 
                     onCancel={()=> setLogout(false)}
                     onConfirm={async()=> {

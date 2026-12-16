@@ -21,7 +21,7 @@ const bold = css`
 
 type ManualRoutineT = {id: number, label: string};
 
-export default function MainApp() {
+export default function MainApp({collapsed}: {collapsed: true}) {
     const rooms = useRequest<
         Record<string, HMApi.T.RoomState>,
         HMApi.Request.Rooms.GetRoomStates
@@ -48,8 +48,10 @@ export default function MainApp() {
 
     const roomTitle = rooms[selected]?.name || "Favorites";
 
+    const [showSidebar, setShowSidebar] = useState(!collapsed);
+
     return (
-        <A.AdwNavigationSplitView sidebar={
+        <A.AdwOverlaySplitView collapsed={collapsed} showSidebar={showSidebar} onNotifyShowSidebar={setShowSidebar} sidebar={
             <A.AdwNavigationPage title="Rooms">
                 <A.AdwToolbarView top={
                     <A.AdwHeaderBar
@@ -98,9 +100,18 @@ export default function MainApp() {
         }>
             <A.AdwNavigationPage title={roomTitle}>
                 <A.AdwToolbarView top={
-                    <A.AdwHeaderBar titleWidget={
-                        <A.AdwWindowTitle title={roomTitle} />
-                    } />   
+                    <A.AdwHeaderBar
+                        start={
+                            <G.GtkToggleButton 
+                                iconName="sidebar-show-symbolic"
+                                active={showSidebar}
+                                onToggled={()=> setShowSidebar(s=>!s)}
+                            />
+                        }
+                        titleWidget={
+                            <A.AdwWindowTitle title={roomTitle} />
+                        } 
+                    />   
                 } bottom={
                     (selectedI == 0 && routines.length) ? (
                         <ManualRoutines routines={routines} />
@@ -109,7 +120,7 @@ export default function MainApp() {
                     <Devices state={rooms[selected]} roomId={selected} />
                 </A.AdwToolbarView>
             </A.AdwNavigationPage>
-        </A.AdwNavigationSplitView>
+        </A.AdwOverlaySplitView>
     );
 };
 
