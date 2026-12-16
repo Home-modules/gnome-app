@@ -11,4 +11,3 @@ Current limitations, planning to fix:
 - Color selector uses emojis, since AdwToggleGroup has no way to style options.
 - Missing menu items: refresh room, edit room, edit room devices, settings.
 - Keyboard navigation is not optimal
-- No manual routine buttons

@@ -13,10 +13,13 @@ import faUtensils from "../data/utensils.svg?icon=fa-utensils-symbolic"
 import faBed from "../data/bed.svg?icon=fa-bed-symbolic"
 import faBath from "../data/bath.svg?icon=fa-bath-symbolic"
 import faDoorClosed from "../data/door-closed.svg?icon=fa-door-closed-symbolic"
+import { usePending } from "./use-pending.js";
 
 const bold = css`
     font-weight: bold;
 `
+
+type ManualRoutineT = {id: number, label: string};
 
 export default function MainApp() {
     const rooms = useRequest<
@@ -27,6 +30,16 @@ export default function MainApp() {
         {type: "rooms.getRoomStates"},
         res=> res.data.states,
         "rooms",
+        []
+    );
+    const routines = useRequest<
+        ManualRoutineT[],
+        HMApi.Request.Automation.GetManualTriggerRoutines
+    >(
+        [],
+        {type: "automation.getManualTriggerRoutines"},
+        res=> res.data.routines,
+        "routines",
         []
     );
 
@@ -88,6 +101,10 @@ export default function MainApp() {
                     <A.AdwHeaderBar titleWidget={
                         <A.AdwWindowTitle title={roomTitle} />
                     } />   
+                } bottom={
+                    (selectedI == 0 && routines.length) ? (
+                        <ManualRoutines routines={routines} />
+                    ) : undefined
                 }>
                     <Devices state={rooms[selected]} roomId={selected} />
                 </A.AdwToolbarView>
@@ -95,3 +112,47 @@ export default function MainApp() {
         </A.AdwNavigationSplitView>
     );
 };
+
+function ManualRoutines({routines} : {routines: ManualRoutineT[]}) {
+    return (
+        <G.GtkScrolledWindow>
+            <G.GtkBox 
+                marginBottom={10} 
+                marginTop={10} 
+                marginStart={10} 
+                marginEnd={10} 
+                spacing={10}
+            >
+                {routines.map(routine=> (
+                    <ManualRoutine routine={routine} key={routine.id} />
+                ))}
+            </G.GtkBox>
+        </G.GtkScrolledWindow>
+    )
+}
+
+function ManualRoutine({routine} : {routine: ManualRoutineT}) {
+    const [pending, track] = usePending();
+
+    return (
+        <G.GtkButton 
+            key={routine.id}
+            sensitive={!pending}
+            onClicked={()=> {
+                track(sendRequest({
+                    type: "automation.triggerManualRoutine",
+                    routine: routine.id
+                }))
+            }}
+        >
+            <G.GtkOverlay overlay={
+                <A.AdwSpinner visible={pending} valign={Gtk.Align.CENTER} halign={Gtk.Align.CENTER} widthRequest={24} heightRequest={24} />
+            }>
+                <G.GtkLabel
+                    label={routine.label}
+                    opacity={pending ? 0 : 1}
+                />
+            </G.GtkOverlay>
+        </G.GtkButton>
+    )
+}
