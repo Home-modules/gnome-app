@@ -9,6 +9,7 @@ import { createRef, useState } from "react";
 import { hubAddress, sendRequest, token } from "./request.js";
 import LoginPage from "./login.js";
 import MainApp from "./main-app.js";
+import { About } from "./about.js";
 
 export {G, A, Gtk, Adw, I, Gio}
 
@@ -18,18 +19,23 @@ export function App() {
     const [tk] = token.use()
 
     const [logout, setLogout] = useState(false);
+    const [about, setAbout] = useState(false);
     const [collapsed, setCollapsed] = useState(false);
 
     return (
         <A.AdwApplicationWindow 
             title="Home_modules" 
             defaultWidth={900} defaultHeight={500} onCloseRequest={quit}
-            actions={
+            actions={<>
                 <I.GSimpleAction
                     name="logout"
                     onActivate={() => setLogout(true)}
                 />
-            }
+                <I.GSimpleAction
+                    name="about"
+                    onActivate={() => setAbout(true)}
+                />
+            </>}
             breakpoints={
                 <A.AdwBreakpoint
                     condition={Adw.BreakpointCondition.parse("max-width: 500sp")}
@@ -47,6 +53,9 @@ export function App() {
                         token.set(null);
                         setLogout(false);
                     }}
+                />}
+                {about && <About 
+                    onClose={()=> setAbout(false)}
                 />}
             </A.AdwToastOverlay>
         </A.AdwApplicationWindow>

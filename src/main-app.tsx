@@ -1,9 +1,8 @@
 import { useState } from "react";
 import useRequest from "./mini-react-query.js";
 import { HMApi } from "./api.js";
-import { GMenu } from "@gtkx/jsx/gio";
 import Devices from "./devices.js";
-import { G, A, Gtk } from "./app.js";
+import { G, A, Gtk, I } from "./app.js";
 import { sendRequest } from "./request.js";
 import { usePending } from "./use-pending.js";
 
@@ -52,22 +51,6 @@ export default function MainApp({collapsed}: {collapsed: boolean}) {
                         titleWidget={
                             <A.AdwWindowTitle title="Home_modules" />
                         }
-                        end={
-                            <G.GtkMenuButton
-                                iconName="open-menu-symbolic"
-                                menuModel={
-                                    <GMenu
-                                        items={[
-                                            {
-                                                section: [
-                                                    { label: "Log out", action: "win.logout" },
-                                                ],
-                                            },
-                                        ]}
-                                    />
-                                }
-                            />
-                        }
                     />
                 }>
                     <A.AdwSidebar 
@@ -105,6 +88,21 @@ export default function MainApp({collapsed}: {collapsed: boolean}) {
                         titleWidget={
                             <A.AdwWindowTitle title={roomTitle} />
                         } 
+                        end={
+                            <G.GtkMenuButton
+                                iconName="open-menu-symbolic"
+                                menuModel={
+                                    <I.GMenu items={[
+                                        {
+                                            section: [
+                                                { label: "Log out", action: "win.logout" },
+                                                { label: "About Home__modules", action: "win.about" },
+                                            ],
+                                        },
+                                    ]}/>
+                                }
+                            />
+                        }
                     />   
                 } bottom={
                     (selectedI == 0 && routines.length) ? (

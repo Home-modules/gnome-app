@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Adw, G, A, Gtk } from "./app.js"
+import { Adw, G, A, Gtk, I } from "./app.js"
 import { hubAddress, sendRequest, setHubAddress, token } from "./request.js";
 import { getDeviceInfo } from "./system-info.js";
 import { usePending } from "./use-pending.js";
@@ -31,7 +31,24 @@ export default function LoginPage() {
     }
 
     return (
-        <A.AdwToolbarView extendContentToTopEdge top={<A.AdwHeaderBar titleWidget={<A.AdwWindowTitle />} />}>
+        <A.AdwToolbarView extendContentToTopEdge top={
+            <A.AdwHeaderBar titleWidget={
+                <A.AdwWindowTitle />
+            } end={
+                <G.GtkMenuButton
+                    iconName="open-menu-symbolic"
+                    menuModel={
+                        <I.GMenu items={[
+                            {
+                                section: [
+                                    { label: "About Home__modules", action: "win.about" },
+                                ],
+                            },
+                        ]}/>
+                    }
+                />
+            }/>
+        }>
             <A.AdwStatusPage title="Login">
                 <G.GtkBox orientation={Gtk.Orientation.VERTICAL} spacing={20}>
                     <A.AdwClamp maximumSize={300}>
