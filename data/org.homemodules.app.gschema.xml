@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.home-modules.app" path="/org/home-modules/app/">
+    <key name="host" type="s">
+      <default>'localhost'</default>
+      <summary>Home_modules hub hostname or IP address</summary>
+      <description>Hostname or IP address only, without a scheme or port.</description>
+    </key>
+  </schema>
+</schemalist>

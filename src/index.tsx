@@ -1,5 +1,15 @@
-import { render } from "@gtkx/react";
-import pkg from "../package.json" with { type: "json" };
-import App from "./app.js";
+import { createRoot, SettingsProvider } from "@gtkx/react";
+import { A, App, G } from "./app.js";
+import { schema } from "./request.js";
 
-render(<App />, pkg.gtkx.appId);
+createRoot().render(
+    <SettingsProvider schema={schema}>
+        <A.AdwApplication
+            onActivate={(application) =>
+                application.getActiveWindow()?.present()
+            }
+        >
+            <App />
+        </A.AdwApplication>
+    </SettingsProvider>
+);

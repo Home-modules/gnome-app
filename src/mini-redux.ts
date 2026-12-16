@@ -16,7 +16,7 @@ export default function createGlobalState<T>(initial: T) {
     }
 
     function use(): [T, typeof set] {
-        useDebugValue(value);
+        // useDebugValue(value);
         const [state, setState] = useState(value);   // initial value
 
         useEffect(() => {
@@ -26,7 +26,6 @@ export default function createGlobalState<T>(initial: T) {
 
             return () => {listeners.delete(fn);} // cleanup on unmount
         }, []);
-
         return [state, set];   // expose current value & setter
     }
 

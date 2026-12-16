@@ -63,4 +63,3 @@ export async function getDeviceInfo() {
   const arch = os.arch();            // x64, arm64, etc.
   return `${username}@${hostname}, ${osPart} ${arch}`;
 }
-console.log(await getDeviceInfo());

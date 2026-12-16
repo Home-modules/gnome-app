@@ -2,10 +2,17 @@ import { useState } from "react";
 import useRequest from "./mini-react-query.js";
 import { HMApi } from "./api.js";
 import { css } from "@gtkx/css";
+import { GMenu } from "@gtkx/jsx/gio";
 import Devices from "./devices.js";
-import { Adw, G, Gtk } from "./app.js";
+import { Adw, G, A, Gtk } from "./app.js";
 import { sendRequest, token } from "./request.js";
 import { createPortal, useApplication, useProperty } from "@gtkx/react";
+
+import faCouch from "../data/couch.svg?icon=fa-couch-symbolic"
+import faUtensils from "../data/utensils.svg?icon=fa-utensils-symbolic"
+import faBed from "../data/bed.svg?icon=fa-bed-symbolic"
+import faBath from "../data/bath.svg?icon=fa-bath-symbolic"
+import faDoorClosed from "../data/door-closed.svg?icon=fa-door-closed-symbolic"
 
 const bold = css`
     font-weight: bold;
@@ -23,86 +30,68 @@ export default function MainApp() {
         []
     );
 
-    const [selected, setSelected] = useState<string>('_fav');
-    const [logout, setLogout] = useState(false);
+    const [selectedI, setSelectedI] = useState(0);
+    const selected = ["_fav", ...Object.keys(rooms)][selectedI];
+
+    const roomTitle = rooms[selected]?.name || "Favorites";
 
     return (
-        <G.AdwNavigationSplitView>
-            <G.AdwNavigationSplitView.Page id="sidebar">
-                <G.AdwToolbarView>
-                    <G.AdwToolbarView.AddTopBar>
-                        <G.AdwHeaderBar titleWidget={<G.AdwWindowTitle title="Rooms" subtitle="" />}>
-                            <G.AdwHeaderBar.PackEnd>
-                                <G.GtkMenuButton iconName="open-menu-symbolic">
-                                    <G.GtkMenuButton.MenuItem id="logout" label="Log out" onActivate={()=>setLogout(true)} />
-                                </G.GtkMenuButton>
-                            </G.AdwHeaderBar.PackEnd>
-                        </G.AdwHeaderBar>
-                    </G.AdwToolbarView.AddTopBar>
-                    <G.GtkListView<HMApi.T.RoomState|undefined>
-                        selected={[selected]}
-                        onSelectionChanged={e=> setSelected(e[0])}
-                        cssClasses={['navigation-sidebar']}
-                        renderItem={item=> (
-                            <G.GtkLabel 
-                                halign={Gtk.Align.START} 
-                                label={item ? item.name : "Favorites"} 
-                                cssClasses={item ? [] : [bold]} 
+        <A.AdwNavigationSplitView sidebar={
+            <A.AdwNavigationPage title="Rooms">
+                <A.AdwToolbarView top={
+                    <A.AdwHeaderBar
+                        titleWidget={
+                            <A.AdwWindowTitle title="Home_modules" />
+                        }
+                        end={
+                            <G.GtkMenuButton
+                                iconName="open-menu-symbolic"
+                                menuModel={
+                                    <GMenu
+                                        items={[
+                                            {
+                                                section: [
+                                                    { label: "Log out", action: "win.logout" },
+                                                ],
+                                            },
+                                        ]}
+                                    />
+                                }
                             />
-                        )} 
-                        items={[
-                            {id: '_fav', value: undefined}, 
-                            ...Object.values(rooms).map(r=> ({id: r.id, value: r}))
-                        ]}
+                        }
                     />
-                </G.AdwToolbarView>
-            </G.AdwNavigationSplitView.Page>
-            <G.AdwNavigationSplitView.Page id="content">
-                <G.AdwToolbarView>
-                    <G.AdwToolbarView.AddTopBar>
-                        <G.AdwHeaderBar titleWidget={<G.AdwWindowTitle title={rooms[selected]?.name || "Favorites"} subtitle="" />} />
-                    </G.AdwToolbarView.AddTopBar>
+                }>
+                    <A.AdwSidebar 
+                        selected={selectedI}
+                        onNotifySelected={setSelectedI}
+                    >
+                        <A.AdwSidebarSection>
+                            <A.AdwSidebarItem title="Favorites" iconName="ephy-starred-symbolic" />
+                        </A.AdwSidebarSection>
+                        <A.AdwSidebarSection title="Rooms">
+                            {Object.values(rooms).map(room=> (
+                                <A.AdwSidebarItem title={room.name} iconName={{
+                                    "living-room": faCouch,
+                                    "kitchen": faUtensils,
+                                    "bedroom": faBed,
+                                    "bathroom": faBath,
+                                    "other": faDoorClosed
+                                }[room.icon]} key={room.id} />
+                            ))}
+                        </A.AdwSidebarSection>
+                    </A.AdwSidebar>
+                </A.AdwToolbarView>
+            </A.AdwNavigationPage>
+        }>
+            <A.AdwNavigationPage title={roomTitle}>
+                <A.AdwToolbarView top={
+                    <A.AdwHeaderBar titleWidget={
+                        <A.AdwWindowTitle title={roomTitle} />
+                    } />   
+                }>
                     <Devices state={rooms[selected]} roomId={selected} />
-                </G.AdwToolbarView>
-            </G.AdwNavigationSplitView.Page>
-            {logout && <LogoutConfirmation 
-                onCancel={()=> setLogout(false)}
-                onConfirm={async()=> {
-                    await sendRequest({ type: "account.logout" });
-                    token.set(null)
-                }}
-            />}
-        </G.AdwNavigationSplitView>
-    );
-};
-
-const LogoutConfirmation = ({
-    onConfirm,
-    onCancel,
-}: {
-    onConfirm: () => void;
-    onCancel: () => void;
-}) => {
-    const app = useApplication();
-    const activeWindow = useProperty(app, "activeWindow");
-
-    if (!activeWindow) return null;
-
-    return createPortal(
-        <G.AdwAlertDialog
-            heading="Log out?"
-            // body={`"${noteTitle}" will be permanently deleted.`}
-            responses={[
-                { id: "cancel", label: "Cancel" },
-                { id: "delete", label: "Log out", appearance: Adw.ResponseAppearance.DESTRUCTIVE },
-            ]}
-            defaultResponse="cancel"
-            closeResponse="cancel"
-            onResponse={(id) => {
-                if (id === "delete") onConfirm();
-                else onCancel();
-            }}
-        />,
-        activeWindow,
+                </A.AdwToolbarView>
+            </A.AdwNavigationPage>
+        </A.AdwNavigationSplitView>
     );
 };

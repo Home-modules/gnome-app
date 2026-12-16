@@ -7,8 +7,14 @@
         "strict": true,
         "skipLibCheck": true,
         "resolveJsonModule": true,
-        "outDir": "dist",
-        "rootDir": "src"
+        "lib": ["esnext"],
+        "types": ["node", "react"],
+        "noEmit": true,
+        "allowArbitraryExtensions": true,
+        "paths": {
+            "@gtkx/gi/*": ["./node_modules/.gtkx/gi/*/index.d.ts", "./node_modules/.gtkx/gi/*.d.ts"],
+            "@gtkx/jsx/*": ["./node_modules/.gtkx/jsx/*/index.d.ts", "./node_modules/.gtkx/jsx/*.d.ts"]
+        }
     },
     "include": ["src/**/*"]
 }

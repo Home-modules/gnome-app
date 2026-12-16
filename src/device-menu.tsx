@@ -1,7 +1,6 @@
 import { createPortal, useApplication, useProperty } from "@gtkx/react";
 import { useState } from "react";
-import * as G from "@gtkx/react"
-import * as Gtk from "@gtkx/ffi/gtk";
+import { G, A, Gtk, Adw } from "./app.js";
 import { HMApi } from "./api.js";
 import { DeviceButton, DeviceProps } from "./devices.js";
 import { css } from "@gtkx/css";
@@ -28,28 +27,25 @@ type DeviceMenuProps = DeviceProps & {
 
 function DeviceMenu({device, onClose, onRefresh}: DeviceMenuProps) {
     return (
-        <G.AdwDialog title={device.name} onClosed={onClose} widthRequest={500}>
-            <G.AdwToolbarView>
-                <G.AdwToolbarView.AddTopBar>
-                    <G.AdwHeaderBar />
-                </G.AdwToolbarView.AddTopBar>
+        <A.AdwDialog title={device.name} onClosed={onClose} widthRequest={500}>
+            <A.AdwToolbarView top={<A.AdwHeaderBar />}>
                 <G.GtkScrolledWindow propagateNaturalHeight>
                     <G.GtkBox orientation={Gtk.Orientation.VERTICAL} spacing={20} marginTop={30} marginBottom={50}>
-                        <G.AdwClamp maximumSize={250}>
+                        <A.AdwClamp maximumSize={250}>
                             <G.GtkBox cssClasses={['card', css`border-radius: 9px;`]}>
                                 <DeviceButton device={device} onRefresh={onRefresh} />
                             </G.GtkBox>
-                        </G.AdwClamp>
-                        <G.AdwClamp maximumSize={400}>
-                            <G.AdwPreferencesGroup>
+                        </A.AdwClamp>
+                        <A.AdwClamp maximumSize={400}>
+                            <A.AdwPreferencesGroup>
                                 {Object.keys(device.type.interactions).map((id)=> (
                                     <Interaction device={device} id={id} onRefresh={onRefresh} key={id} />
                                 ))}
-                            </G.AdwPreferencesGroup>
-                        </G.AdwClamp>
-                        <G.AdwClamp maximumSize={400}>
-                            <G.AdwPreferencesGroup>
-                                {device.disabled && <G.AdwButtonRow 
+                            </A.AdwPreferencesGroup>
+                        </A.AdwClamp>
+                        <A.AdwClamp maximumSize={400}>
+                            <A.AdwPreferencesGroup>
+                                {device.disabled && <A.AdwButtonRow 
                                     title="Restart" 
                                     startIconName="system-restart-symbolic" 
                                     onActivated={()=> sendRequest({
@@ -58,7 +54,7 @@ function DeviceMenu({device, onClose, onRefresh}: DeviceMenuProps) {
                                         id: device.id
                                     })}
                                 />}
-                                <G.AdwButtonRow 
+                                <A.AdwButtonRow 
                                     title={device.isFavorite ? "Remove from favorites" : "Add to favorites"} 
                                     startIconName={device.isFavorite ? "ephy-starred-symbolic" : "ephy-non-starred-symbolic"}
                                     onActivated={async()=> {
@@ -71,17 +67,17 @@ function DeviceMenu({device, onClose, onRefresh}: DeviceMenuProps) {
                                         onRefresh()
                                     }}
                                 />
-                                <G.AdwButtonRow 
+                                <A.AdwButtonRow 
                                     title="Edit" 
                                     startIconName="edit-symbolic"
                                     onActivated={()=> openUrl(`/settings/devices/${device.roomId}/edit/${device.id}`)}
                                 />
-                            </G.AdwPreferencesGroup>
-                        </G.AdwClamp>
+                            </A.AdwPreferencesGroup>
+                        </A.AdwClamp>
                     </G.GtkBox>
                 </G.GtkScrolledWindow>
-            </G.AdwToolbarView>
-        </G.AdwDialog>
+            </A.AdwToolbarView>
+        </A.AdwDialog>
     )
 }
 
@@ -108,7 +104,7 @@ function Interaction({device, onRefresh, id}: InteractionProps) {
     }
 
     if(type.type == 'button') return (
-        <G.AdwButtonRow 
+        <A.AdwButtonRow 
             title={type.label} 
             cssClasses={className('button', 'activatable', ['suggested-action', type.primary], ['destructive-action', type.attention])} 
             onActivated={()=> sendAction({type: "clickButton"})} 
@@ -117,7 +113,7 @@ function Interaction({device, onRefresh, id}: InteractionProps) {
     if(type.type == 'label') {
         const s = (state as HMApi.T.DeviceInteraction.State.Label|undefined);
         return (
-            <G.AdwActionRow title={s?.text || type.defaultValue} />
+            <A.AdwActionRow title={s?.text || type.defaultValue} />
         )
     }
     if(type.type == 'slider') {
@@ -131,19 +127,27 @@ function Interaction({device, onRefresh, id}: InteractionProps) {
             {white: "⬜", red: "🟥", orange: "🟧", yellow: "🟨", green: "🟩", blue: "🟦", purple: "🟪", brown: "🟫", pink: "🩷"};
 
         return (
-            <G.AdwActionRow title={type.label}>
-                <G.AdwActionRow.AddSuffix>
-                    <G.AdwToggleGroup 
-                        activeName={s?.color} 
-                        toggles={allowed.map(e=> ({id: e, label: colors[e]}))} 
-                        valign={Gtk.Align.CENTER}
-                        onActiveChanged={(i, id)=> {if(id && allowed[i] == id) sendAction({type: "setUIColorInputValue", color: id as HMApi.T.UIColorWithWhite})}}
-                    />
-                </G.AdwActionRow.AddSuffix>
-            </G.AdwActionRow>
+            <A.AdwActionRow title={type.label} suffix={
+                <A.AdwToggleGroup 
+                    activeName={s?.color} 
+                    valign={Gtk.Align.CENTER}
+                    onNotifyActive={i=> {
+                        console.log(i)
+                        if(i && i in allowed) 
+                            sendAction({
+                                type: "setUIColorInputValue",
+                                color: allowed[i]
+                            })
+                    }}
+                    // onActiveChanged={(i, id)=> {if(id && allowed[i] == id) sendAction({type: "setUIColorInputValue", color: id as HMApi.T.UIColorWithWhite})}}
+                >
+                    {allowed.map(e=> <A.AdwToggle label={colors[e]} />)} 
+                </A.AdwToggleGroup>
+            } />
         )
+        //({id: e, label: colors[e]}))} }
     }
-    return <G.AdwActionRow />
+    return <A.AdwActionRow />
 }
 
 type SliderInteractionProps = {
@@ -160,21 +164,25 @@ function SliderInteraction({state, type, sendAction}: SliderInteractionProps) {
     const onChange = useDebouncedCallback((c: number)=> sendAction({type: "setSliderValue", value: Math.round(c/step)*step}), 100);
 
     return (
-        <G.AdwActionRow title={type.label || type.color}>
-            <G.AdwActionRow.AddSuffix>
+        <A.AdwActionRow title={type.label || type.color}>
+            <A.AdwActionRow suffix={
                 <G.GtkBox spacing={10}>
-                    {type.showValue && (state?.value || 0)+(type.postfix||'')}
+                    {type.showValue && <G.GtkLabel label={((state?.value || 0)+(type.postfix||''))?.toString()} />}
                     <G.GtkScale 
-                        widthRequest={220} 
-                        value={state?.value} 
-                        lower={type.min}
-                        upper={type.max}
-                        stepIncrement={step}
+                        widthRequest={220}
+                        adjustment={
+                            <G.GtkAdjustment 
+                                value={state?.value} 
+                                lower={type.min} 
+                                upper={type.max} 
+                                stepIncrement={step}
+                            />
+                        }
                         cssClasses={cssClass} 
-                        onValueChanged={onChange}
+                        onChangeValue={(_, e)=> {onChange(e)}}
                     />
                 </G.GtkBox>
-            </G.AdwActionRow.AddSuffix>
-        </G.AdwActionRow>
+            } />
+        </A.AdwActionRow>
     )
 }

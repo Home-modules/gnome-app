@@ -23,6 +23,7 @@ export default function useRequest<TState, TRequest extends HMApi.Request>(
         (async () => {
             try {
                 const res = await sendRequest(request, signal);          // pass the abort signal to your request helper
+                if(!res || res.type == 'error') return;
                 const newState = transformResult(res);
                 cache.set(cacheKey, newState);
                 setState(newState);
