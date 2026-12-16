@@ -27,10 +27,10 @@ type DeviceMenuProps = DeviceProps & {
 
 function DeviceMenu({device, onClose, onRefresh}: DeviceMenuProps) {
     return (
-        <A.AdwDialog title={device.name} onClosed={onClose} widthRequest={500}>
+        <A.AdwDialog title={device.name} onClosed={onClose} contentWidth={500}>
             <A.AdwToolbarView top={<A.AdwHeaderBar />}>
                 <G.GtkScrolledWindow propagateNaturalHeight>
-                    <G.GtkBox orientation={Gtk.Orientation.VERTICAL} spacing={20} marginTop={30} marginBottom={50}>
+                    <G.GtkBox orientation={Gtk.Orientation.VERTICAL} spacing={20} marginStart={20} marginEnd={20} marginTop={30} marginBottom={50}>
                         <A.AdwClamp maximumSize={250}>
                             <G.GtkBox cssClasses={['card', css`border-radius: 9px;`]}>
                                 <DeviceButton device={device} onRefresh={onRefresh} />
