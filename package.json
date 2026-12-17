@@ -3,7 +3,7 @@
     "version": "0.0.3",
     "private": true,
     "description": "A GTK4 application built with GTKX",
-    "license": "MIT",
+    "license": "GPL-3.0-only",
     "author": "Mammad900 <mohammadhosseinabedi052@gmail.com>",
     "type": "module",
     "packageManager": "npm",

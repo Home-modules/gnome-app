@@ -22,6 +22,11 @@ export default defineConfig({
             bugtracker: "https://github.com/Home-modules/gnome-app/issues"
         },
         targets: ["flatpak", "deb", "appimage"],
-        
+        flatpak: {
+            finishArgs: [
+                "--share=network",
+                "--talk-name=org.freedesktop.secrets"
+            ]
+        }
     },
 });
