@@ -26,8 +26,7 @@ export default defineConfig({
             finishArgs: [
                 "--share=network",
                 "--talk-name=org.freedesktop.secrets"
-            ],
-            shouldUseRofilesFuse: false
+            ]
         }
     },
 });
