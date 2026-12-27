@@ -17,6 +17,7 @@ export function About({ onClose }: { onClose: () => void }) {
             version={packageManifest.version}
             website="https://github.com/Home-modules/gnome-app"
             issueUrl="https://github.com/Home-modules/gnome-app/issues"
+            supportUrl="https://github.com/Home-modules/docs"
             licenseType={Gtk.License.GPL_3_0}
             
             developers={[

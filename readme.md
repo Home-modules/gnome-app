@@ -1,4 +1,4 @@
-# Home_modules GNOME
+# Home_modules GNOME app
 
 A native Home_modules frontend implemented with [GTKX](https://github.com/gtkx-org/gtkx), bringing Home_modules to the GNOME ecosystem.
 
