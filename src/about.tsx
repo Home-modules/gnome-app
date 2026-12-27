@@ -1,5 +1,5 @@
 import { applicationId } from "virtual:gtkx-config";
-import { A } from "./app.js";
+import { A, Gtk } from "./app.js";
 import packageManifest from "../package.json" with { type: "json" };
 import { createPortal, useApplication, useProperty } from "@gtkx/react";
 
@@ -17,6 +17,14 @@ export function About({ onClose }: { onClose: () => void }) {
             version={packageManifest.version}
             website="https://github.com/Home-modules/gnome-app"
             issueUrl="https://github.com/Home-modules/gnome-app/issues"
+            licenseType={Gtk.License.GPL_3_0}
+            
+            developers={[
+                "Mammad900"
+            ]}
+            designers={[
+                "Mammad900"
+            ]}
         />
     ), activeWindow);
 }
