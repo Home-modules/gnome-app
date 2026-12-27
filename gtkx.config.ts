@@ -21,7 +21,7 @@ export default defineConfig({
             "vcs-browser": "https://github.com/Home-modules/gnome-app",
             bugtracker: "https://github.com/Home-modules/gnome-app/issues"
         },
-        targets: ["flatpak", "deb", "appimage"],
+        targets: ["flatpak", "deb", "rpm", "appimage"],
         flatpak: {
             finishArgs: [
                 "--share=network",

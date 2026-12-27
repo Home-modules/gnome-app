@@ -65,6 +65,7 @@ jobs:
           test -n "$(find build/out -maxdepth 1 -name '*.AppImage' -print -quit)"
           test -n "$(find build/out -maxdepth 1 -name '*.deb' -print -quit)"
           test -n "$(find build/out -maxdepth 1 -name '*.flatpak' -print -quit)"
+          test -n "$(find build/out -maxdepth 1 -name '*.rpm' -print -quit)"
           ls -lh build/out/
 
       - name: Create draft release
@@ -78,3 +79,4 @@ jobs:
             build/out/*.AppImage
             build/out/*.deb
             build/out/*.flatpak
+            build/out/*.rpm
